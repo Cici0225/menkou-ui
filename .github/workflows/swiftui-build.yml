@@ -22,10 +22,13 @@ concurrency:
   group: swiftui-build-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: macos-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
 
     steps:
       - name: Checkout
@@ -58,3 +61,50 @@ jobs:
             done
             exit $status
           fi
+
+      - name: Build unsigned device app
+        run: |
+          set +e
+          xcodebuild \
+            -project MenkouUIPrototype.xcodeproj \
+            -scheme MenkouUIPrototype \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build > device.log 2>&1
+          status=$?
+          tail -n 40 device.log
+          if [ $status -ne 0 ]; then
+            grep -E "(error:|BUILD FAILED|The following build commands failed|does not contain|Unable to find|note: )" device.log | head -n 25 | while IFS= read -r line; do
+              echo "::error::${line:0:600}"
+            done
+            exit $status
+          fi
+          ls -la build/Build/Products/Release-iphoneos/
+
+      - name: Package unsigned IPA
+        run: |
+          set -euo pipefail
+          APP=build/Build/Products/Release-iphoneos/MenkouUIPrototype.app
+          test -d "$APP"
+          rm -rf Payload
+          mkdir -p Payload
+          cp -R "$APP" Payload/
+          zip -qry MenkouUIPrototype_unsigned.ipa Payload
+          shasum -a 256 MenkouUIPrototype_unsigned.ipa | tee sha256.txt
+          ls -lh MenkouUIPrototype_unsigned.ipa
+          /usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$APP/Info.plist" || true
+          /usr/libexec/PlistBuddy -c "Print :CFBundleDisplayName" "$APP/Info.plist" || true
+          lipo -info "$APP/MenkouUIPrototype" || true
+
+      - name: Publish IPA to release
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh release view ui-prototype-latest >/dev/null 2>&1 || gh release create ui-prototype-latest --title "门口 UI 原型 App IPA" --notes "Automated build of the unsigned SwiftUI prototype IPA"
+          gh release upload ui-prototype-latest MenkouUIPrototype_unsigned.ipa sha256.txt --clobber
