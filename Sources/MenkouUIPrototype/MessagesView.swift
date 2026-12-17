@@ -35,50 +35,55 @@ struct MessagesView: View {
 
     var body: some View {
         ScrollView {
-            VStack(spacing: 12) {
-                ForEach(items) { item in
-                    HStack(spacing: 14) {
-                        ZStack(alignment: .topTrailing) {
-                            Image(systemName: item.icon)
-                                .font(.system(size: 18, weight: .semibold))
-                                .foregroundStyle(MenkouDesign.primary)
-                                .frame(width: 44, height: 44)
-                                .menkouGlass(cornerRadius: 15)
+            MenkouGlassGroup(spacing: 12) {
+                VStack(spacing: 12) {
+                    ForEach(items) { item in
+                        HStack(spacing: 14) {
+                            ZStack(alignment: .topTrailing) {
+                                Image(systemName: item.icon)
+                                    .font(.system(size: 18, weight: .semibold))
+                                    .foregroundStyle(MenkouDesign.primary)
+                                    .frame(width: 44, height: 44)
+                                    .background(
+                                        MenkouDesign.primary.opacity(0.12),
+                                        in: Circle()
+                                    )
 
-                            if item.isUnread {
-                                Circle()
-                                    .fill(Color(hex: 0xEF4444))
-                                    .frame(width: 9, height: 9)
-                                    .overlay(Circle().stroke(Color.white, lineWidth: 2))
-                                    .offset(x: 3, y: -3)
+                                if item.isUnread {
+                                    Circle()
+                                        .fill(Color(hex: 0xEF4444))
+                                        .frame(width: 9, height: 9)
+                                        .overlay(Circle().stroke(Color.white, lineWidth: 2))
+                                        .offset(x: 3, y: -3)
+                                }
                             }
-                        }
-                        .frame(width: 44, height: 44)
+                            .frame(width: 44, height: 44)
 
-                        VStack(alignment: .leading, spacing: 4) {
-                            HStack {
-                                Text(item.title)
-                                    .font(.system(size: 16, weight: .bold))
-                                    .foregroundStyle(MenkouDesign.textPrimary)
-                                Spacer()
-                                Text(item.time)
-                                    .font(.caption)
+                            VStack(alignment: .leading, spacing: 4) {
+                                HStack {
+                                    Text(item.title)
+                                        .font(.system(size: 16, weight: .bold))
+                                        .foregroundStyle(MenkouDesign.textPrimary)
+                                    Spacer()
+                                    Text(item.time)
+                                        .font(.caption)
+                                        .foregroundStyle(MenkouDesign.textSecondary)
+                                }
+
+                                Text(item.preview)
+                                    .font(.system(size: 14))
                                     .foregroundStyle(MenkouDesign.textSecondary)
+                                    .lineLimit(2)
                             }
-
-                            Text(item.preview)
-                                .font(.system(size: 14))
-                                .foregroundStyle(MenkouDesign.textSecondary)
-                                .lineLimit(2)
                         }
+                        .padding(14)
+                        .menkouSystemGlass(cornerRadius: 22)
                     }
-                    .padding(14)
-                    .menkouGlass(cornerRadius: 22)
                 }
+                .padding(.horizontal, MenkouDesign.pageHorizontalPadding)
+                .padding(.top, 16)
+                .padding(.bottom, 120)
             }
-            .padding(.horizontal, MenkouDesign.pageHorizontalPadding)
-            .padding(.top, 16)
-            .padding(.bottom, 120)
         }
         .scrollContentBackground(.hidden)
         .background(Color.clear)

@@ -10,42 +10,49 @@ struct DoorMonitorCard: View {
         VStack(spacing: 14) {
             monitor
 
-            HStack(spacing: 12) {
-                actionButton(
-                    title: "实时视频",
-                    systemImage: "play.fill",
-                    action: onLiveVideo,
-                    identifier: "home.liveVideo"
-                )
+            MenkouGlassGroup(spacing: 12) {
+                HStack(spacing: 12) {
+                    actionButton(
+                        title: "实时视频",
+                        systemImage: "play.fill",
+                        action: onLiveVideo,
+                        identifier: "home.liveVideo"
+                    )
 
-                actionButton(
-                    title: "访客密码",
-                    systemImage: "key.fill",
-                    action: onGuestPassword,
-                    identifier: "home.guestPassword"
-                )
+                    actionButton(
+                        title: "访客密码",
+                        systemImage: "key.fill",
+                        action: onGuestPassword,
+                        identifier: "home.guestPassword"
+                    )
+                }
             }
 
-            HStack(alignment: .bottom, spacing: 8) {
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 8) {
-                        ForEach(events) { event in
-                            EventThumbnail(event: event)
+            MenkouGlassGroup(spacing: 12) {
+                HStack(alignment: .center, spacing: 8) {
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(spacing: 8) {
+                            ForEach(events) { event in
+                                EventThumbnail(event: event)
+                            }
                         }
                     }
-                }
-                .frame(maxWidth: .infinity)
+                    .frame(maxWidth: .infinity)
 
-                Button(action: onOpenEvents) {
-                    Text("更多")
-                        .font(.system(size: 15, weight: .semibold))
-                        .foregroundStyle(MenkouDesign.textSecondary)
-                        .frame(minHeight: 44)
-                        .padding(.horizontal, 4)
+                    Button(action: onOpenEvents) {
+                        Text("更多")
+                            .font(.system(size: 15, weight: .semibold))
+                            .foregroundStyle(MenkouDesign.textSecondary)
+                            .frame(minHeight: 44)
+                            .padding(.horizontal, 6)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("查看当前门锁的全部事件和录像")
+                    .accessibilityIdentifier("home.eventsMore")
                 }
-                .buttonStyle(.plain)
-                .accessibilityLabel("查看当前门锁的全部事件和录像")
-                .accessibilityIdentifier("home.eventsMore")
+                .padding(.horizontal, 10)
+                .padding(.vertical, 10)
+                .menkouSystemGlass(cornerRadius: 24)
             }
             .padding(.bottom, 4)
         }
@@ -111,10 +118,13 @@ struct DoorMonitorCard: View {
         Button(action: action) {
             HStack(spacing: 10) {
                 Image(systemName: systemImage)
-                    .font(.system(size: 16, weight: .bold))
+                    .font(.system(size: 15, weight: .bold))
                     .foregroundStyle(MenkouDesign.primary)
-                    .frame(width: 30, height: 30)
-                    .menkouGlass(cornerRadius: 15)
+                    .frame(width: 34, height: 34)
+                    .background(Color.white.opacity(0.62), in: Circle())
+                    .overlay(
+                        Circle().stroke(Color.white.opacity(0.75), lineWidth: 0.8)
+                    )
 
                 Text(title)
                     .font(.system(size: 17, weight: .bold))
@@ -122,8 +132,10 @@ struct DoorMonitorCard: View {
             }
             .frame(maxWidth: .infinity)
             .frame(height: 58)
+            .contentShape(RoundedRectangle(cornerRadius: MenkouDesign.controlRadius, style: .continuous))
         }
-        .buttonStyle(MenkouGlassButtonStyle(cornerRadius: MenkouDesign.controlRadius))
+        .buttonStyle(.plain)
+        .menkouSystemGlass(cornerRadius: MenkouDesign.controlRadius, interactive: true)
         .accessibilityIdentifier(identifier)
     }
 }

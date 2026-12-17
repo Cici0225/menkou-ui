@@ -24,7 +24,7 @@ struct EventThumbnail: View {
                 .foregroundStyle(.white)
                 .padding(.horizontal, 8)
                 .padding(.vertical, 4)
-                .menkouGlass(cornerRadius: 999, dark: true)
+                .menkouSystemGlassCapsule(clear: true)
                 .padding(5)
         }
         .frame(width: 84, height: 70)

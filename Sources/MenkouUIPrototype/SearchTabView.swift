@@ -102,35 +102,41 @@ struct SearchTabView: View {
         VStack(alignment: .leading, spacing: 16) {
             sectionTitle("快捷搜索")
 
-            LazyVGrid(
-                columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)],
-                spacing: 12
-            ) {
-                ForEach(suggestions, id: \.self) { suggestion in
-                    Button {
-                        search.query = suggestion
-                    } label: {
-                        HStack(spacing: 10) {
-                            Image(systemName: "magnifyingglass")
-                                .font(.system(size: 15, weight: .semibold))
-                                .foregroundStyle(MenkouDesign.primary)
-                            Text(suggestion)
-                                .font(.system(size: 15, weight: .semibold))
-                                .foregroundStyle(MenkouDesign.textPrimary)
-                            Spacer(minLength: 0)
+            MenkouGlassGroup(spacing: 12) {
+                LazyVGrid(
+                    columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)],
+                    spacing: 12
+                ) {
+                    ForEach(suggestions, id: \.self) { suggestion in
+                        Button {
+                            search.query = suggestion
+                        } label: {
+                            HStack(spacing: 10) {
+                                Image(systemName: "magnifyingglass")
+                                    .font(.system(size: 15, weight: .semibold))
+                                    .foregroundStyle(MenkouDesign.primary)
+                                Text(suggestion)
+                                    .font(.system(size: 15, weight: .semibold))
+                                    .foregroundStyle(MenkouDesign.textPrimary)
+                                Spacer(minLength: 0)
+                            }
+                            .padding(.horizontal, 14)
+                            .frame(height: 50)
+                            .contentShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
                         }
-                        .padding(.horizontal, 14)
-                        .frame(height: 50)
+                        .buttonStyle(.plain)
+                        .menkouSystemGlass(cornerRadius: 18, interactive: true)
                     }
-                    .buttonStyle(MenkouGlassButtonStyle(cornerRadius: 18))
                 }
             }
 
             sectionTitle("最近可搜索内容")
 
-            VStack(spacing: 10) {
-                ForEach(entries) { entry in
-                    row(entry)
+            MenkouGlassGroup(spacing: 10) {
+                VStack(spacing: 10) {
+                    ForEach(entries) { entry in
+                        row(entry)
+                    }
                 }
             }
         }
@@ -140,9 +146,11 @@ struct SearchTabView: View {
         VStack(alignment: .leading, spacing: 12) {
             sectionTitle("搜索结果")
 
-            VStack(spacing: 10) {
-                ForEach(filteredEntries) { entry in
-                    row(entry)
+            MenkouGlassGroup(spacing: 10) {
+                VStack(spacing: 10) {
+                    ForEach(filteredEntries) { entry in
+                        row(entry)
+                    }
                 }
             }
         }
@@ -161,7 +169,10 @@ struct SearchTabView: View {
                 .font(.system(size: 17, weight: .semibold))
                 .foregroundStyle(MenkouDesign.primary)
                 .frame(width: 40, height: 40)
-                .menkouGlass(cornerRadius: 14)
+                .background(
+                    MenkouDesign.primary.opacity(0.12),
+                    in: RoundedRectangle(cornerRadius: 13, style: .continuous)
+                )
 
             VStack(alignment: .leading, spacing: 3) {
                 Text(entry.title)
@@ -180,7 +191,7 @@ struct SearchTabView: View {
         }
         .padding(.horizontal, 14)
         .frame(height: 66)
-        .menkouGlass(cornerRadius: 20)
+        .menkouSystemGlass(cornerRadius: 20)
     }
 }
 

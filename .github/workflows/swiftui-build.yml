@@ -55,7 +55,7 @@ jobs:
           python3 - <<'PY'
           from pathlib import Path
           path = Path("tools/generate_xcode_project.py")
-          path.write_text(path.read_text().replace('DEPLOYMENT_TARGET = "16.0"', 'DEPLOYMENT_TARGET = "18.0"'))
+          path.write_text(path.read_text().replace('DEPLOYMENT_TARGET = "16.0"', 'DEPLOYMENT_TARGET = "26.0"'))
           PY
           python3 tools/generate_xcode_project.py
           python3 tools/apply_branding.py

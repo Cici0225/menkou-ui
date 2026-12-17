@@ -15,25 +15,29 @@ struct SettingsView: View {
 
     var body: some View {
         ScrollView {
-            VStack(spacing: 16) {
-                profileCard
-                section(rows: accountRows)
-                section(rows: generalRows)
+            MenkouGlassGroup(spacing: 16) {
+                VStack(spacing: 16) {
+                    profileCard
+                    section(rows: accountRows)
+                    section(rows: generalRows)
 
-                Button {
-                    // 接入现有退出登录流程
-                } label: {
-                    Text("退出登录")
-                        .font(.system(size: 16, weight: .bold))
-                        .foregroundStyle(Color(hex: 0xDC2626))
-                        .frame(maxWidth: .infinity)
-                        .frame(height: 54)
+                    Button {
+                        // 接入现有退出登录流程
+                    } label: {
+                        Text("退出登录")
+                            .font(.system(size: 16, weight: .bold))
+                            .foregroundStyle(Color(hex: 0xDC2626))
+                            .frame(maxWidth: .infinity)
+                            .frame(height: 54)
+                            .contentShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+                    }
+                    .buttonStyle(.plain)
+                    .menkouSystemGlass(cornerRadius: 22, interactive: true)
+                    .padding(.horizontal, MenkouDesign.pageHorizontalPadding)
                 }
-                .buttonStyle(MenkouGlassButtonStyle(cornerRadius: 22))
-                .padding(.horizontal, MenkouDesign.pageHorizontalPadding)
+                .padding(.top, 16)
+                .padding(.bottom, 120)
             }
-            .padding(.top, 16)
-            .padding(.bottom, 120)
         }
         .scrollContentBackground(.hidden)
         .background(Color.clear)
@@ -68,7 +72,7 @@ struct SettingsView: View {
                 .foregroundStyle(MenkouDesign.textSecondary)
         }
         .padding(16)
-        .menkouGlass(cornerRadius: 24)
+        .menkouSystemGlass(cornerRadius: 24)
         .padding(.horizontal, MenkouDesign.pageHorizontalPadding)
     }
 
@@ -80,10 +84,9 @@ struct SettingsView: View {
                 } label: {
                     HStack(spacing: 14) {
                         Image(systemName: row.icon)
-                            .font(.system(size: 17, weight: .semibold))
+                            .font(.system(size: 18, weight: .semibold))
                             .foregroundStyle(row.tint)
                             .frame(width: 34, height: 34)
-                            .menkouGlass(cornerRadius: 12)
 
                         Text(row.title)
                             .font(.system(size: 16, weight: .medium))
@@ -110,7 +113,7 @@ struct SettingsView: View {
                 }
             }
         }
-        .menkouGlass(cornerRadius: 24)
+        .menkouSystemGlass(cornerRadius: 24)
         .padding(.horizontal, MenkouDesign.pageHorizontalPadding)
     }
 }
