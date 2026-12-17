@@ -58,7 +58,11 @@ extension View {
         } else {
             self
                 .background {
-                    shape.fill(dark ? Color.black.opacity(0.42) : .ultraThinMaterial)
+                    if dark {
+                        shape.fill(Color.black.opacity(0.42))
+                    } else {
+                        shape.fill(.ultraThinMaterial)
+                    }
                 }
                 .overlay(shape.stroke(borderColor, lineWidth: 1))
                 .shadow(color: shadowColor, radius: 18, x: 0, y: 10)
