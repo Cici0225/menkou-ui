@@ -27,7 +27,7 @@ permissions:
 
 jobs:
   build:
-    runs-on: macos-15-intel
+    runs-on: macos-26
     timeout-minutes: 45
 
     steps:
@@ -36,6 +36,11 @@ jobs:
 
       - name: Show Xcode and Swift versions
         run: |
+          if ! xcodebuild -version | grep -q "Xcode 26"; then
+            for candidate in $(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V); do
+              sudo xcode-select -s "$candidate"
+            done
+          fi
           xcodebuild -version
           swift --version
 
@@ -47,6 +52,11 @@ jobs:
 
       - name: Generate Xcode project
         run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          path = Path("tools/generate_xcode_project.py")
+          path.write_text(path.read_text().replace('DEPLOYMENT_TARGET = "16.0"', 'DEPLOYMENT_TARGET = "18.0"'))
+          PY
           python3 tools/generate_xcode_project.py
           python3 tools/apply_branding.py
 
