@@ -7,6 +7,7 @@
 - HTML 预览已生成展开态、收缩态截图，并按 iOS 26/27 液态玻璃方向重绘控件材质。
 - SwiftUI 源码已按组件拆分；iOS 26+ 使用系统 `glassEffect`，深色时间胶囊使用 `Glass.tint`，旧系统回退到 `ultraThinMaterial`。
 - 已生成可直接用 Xcode 打开的 `MenkouUIPrototype.xcodeproj`，并提供 `tools/generate_xcode_project.py` 与 GitHub Actions macOS 构建工作流。
+- GitHub Actions macOS 运行器已成功编译 iOS Simulator 版本：run #7，commit `326adbcbc320863727dc0a5df5dce022e5aa5f5d`，耗时 1m 7s。
 - 原型中的视频、事件、消息均为样例数据；尚未接入 VideoGo 原有视频播放器、事件列表、访客密码和设备管理路由。
 
 ## 已锁定的界面口径
@@ -58,9 +59,15 @@ tools/build_macos.sh         # macOS 本地构建脚本
 
 1. 重新生成 Xcode 工程；
 2. 输出 Xcode 与 Swift 版本；
-3. 以 `generic/platform=iOS Simulator` 构建 Debug 版本。
+3. 以 `generic/platform=iOS Simulator` 构建 Debug 版本；
+4. 失败时把 `error:` 行输出为注解，便于定位。
 
-`glassEffect` 仅在 iOS 26.0+ 生效；旧系统自动回退到 `ultraThinMaterial`。若 Runner 的 Xcode 不含 iOS 26 SDK，构建会失败并需要升级工具链，或替换为纯材质回退实现。
+`glassEffect` 仅在 iOS 26.0+ 生效；旧系统自动回退到 `ultraThinMaterial`。CI 只验证编译，不验证渲染；模拟器运行效果与真机表现仍需人工确认。
+
+## 已修复的编译问题
+
+- `menkouGlass` 原在 `@ViewBuilder` 内给 `var glass` 赋值，结果构建器把赋值语句当成 `View`，报 `type '()' cannot conform to 'View'`；已把 `Glass` 配置提取为独立函数 `menkouGlassStyle(interactive:dark:)`。
+- 旧系统回退分支原使用 `dark ? Color.black.opacity(0.42) : .ultraThinMaterial` 三元表达式，`Color` 与 `Material` 类型不一致；已改为 `if dark { ... } else { ... }` 分支。
 
 ## Apple 文档工具说明
 
@@ -68,6 +75,5 @@ tools/build_macos.sh         # macOS 本地构建脚本
 
 ## 下一步
 
-- 依据 Actions 构建日志修复 Swift 编译问题；
-- 真机/模拟器验证液态玻璃渲染、底栏手势与搜索栏联动；
+- 在模拟器/真机运行，验证液态玻璃渲染、底栏手势与搜索栏联动；
 - 接入真实门锁视频、事件列表、访客密码和设备管理路由。
