@@ -48,13 +48,11 @@ extension View {
         let shadowColor = Color(hex: 0x0F172A).opacity(dark ? 0.20 : 0.14)
 
         if #available(iOS 26.0, *) {
-            var glass = interactive ? Glass.regular.interactive() : Glass.regular
-            if dark {
-                glass = glass.tint(Color.black.opacity(0.38))
-            }
-
             self
-                .glassEffect(glass, in: shape)
+                .glassEffect(
+                    menkouGlassStyle(interactive: interactive, dark: dark),
+                    in: shape
+                )
                 .overlay(shape.stroke(borderColor, lineWidth: 1))
                 .shadow(color: shadowColor, radius: 18, x: 0, y: 10)
         } else {
@@ -65,6 +63,16 @@ extension View {
                 .overlay(shape.stroke(borderColor, lineWidth: 1))
                 .shadow(color: shadowColor, radius: 18, x: 0, y: 10)
         }
+    }
+
+    /// 结果构建器里不能写变量赋值，把 Glass 的配置提取成独立函数。
+    @available(iOS 26.0, *)
+    private func menkouGlassStyle(interactive: Bool, dark: Bool) -> Glass {
+        var style = interactive ? Glass.regular.interactive() : Glass.regular
+        if dark {
+            style = style.tint(Color.black.opacity(0.38))
+        }
+        return style
     }
 }
 
