@@ -101,7 +101,7 @@ struct DoorMonitorCard: View {
                 Spacer()
             }
         }
-        .frame(height: 250)
+        .frame(height: 320)
         .padding(10)
         .accessibilityLabel("门锁实时监控窗口")
     }

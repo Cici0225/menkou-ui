@@ -27,7 +27,7 @@ struct MenkouRootView: View {
                 selection: $selection,
                 isExpanded: $homeCoordinator.isExpanded
             )
-            .padding(.horizontal, 20)
+            .padding(.horizontal, 32)
             .padding(.bottom, 18)
         }
         .preferredColorScheme(.light)
@@ -40,22 +40,28 @@ private struct MenkouAmbientBackground: View {
             MenkouDesign.background
 
             Circle()
-                .fill(Color(hex: 0x60A5FA).opacity(0.24))
-                .frame(width: 340, height: 340)
-                .blur(radius: 70)
-                .offset(x: -120, y: -120)
-
-            Circle()
-                .fill(Color(hex: 0xA78BFA).opacity(0.18))
-                .frame(width: 300, height: 300)
+                .fill(Color(hex: 0x3B82F6).opacity(0.30))
+                .frame(width: 380, height: 380)
                 .blur(radius: 72)
-                .offset(x: 150, y: 120)
+                .offset(x: -130, y: -110)
 
             Circle()
-                .fill(Color(hex: 0x67E8F9).opacity(0.20))
+                .fill(Color(hex: 0x8B5CF6).opacity(0.24))
+                .frame(width: 330, height: 330)
+                .blur(radius: 76)
+                .offset(x: 160, y: 140)
+
+            Circle()
+                .fill(Color(hex: 0x22D3EE).opacity(0.26))
+                .frame(width: 360, height: 360)
+                .blur(radius: 80)
+                .offset(x: -90, y: 430)
+
+            Circle()
+                .fill(Color(hex: 0xF472B6).opacity(0.18))
                 .frame(width: 320, height: 320)
-                .blur(radius: 78)
-                .offset(x: -80, y: 420)
+                .blur(radius: 82)
+                .offset(x: 170, y: 560)
         }
         .ignoresSafeArea()
     }
