@@ -1,28 +1,37 @@
 import SwiftUI
 
 struct SettingsView: View {
+    @ObservedObject private var model = MenkouAppModel.shared
+    @State private var showLogoutConfirm = false
+
     private let accountRows = [
-        SettingRow(title: "个人信息", icon: "person.crop.circle.fill"),
-        SettingRow(title: "账号安全", icon: "shield.fill"),
-        SettingRow(title: "关怀模式", icon: "textformat.size")
+        SettingRow(title: "个人信息", icon: "person.crop.circle.fill", entry: "PersonalInfo"),
+        SettingRow(title: "账号安全", icon: "shield.fill", entry: "AccountSafeNative"),
+        SettingRow(title: "关怀模式", icon: "textformat.size", entry: "setting")
     ]
 
     private let generalRows = [
-        SettingRow(title: "通用", icon: "gearshape.fill"),
-        SettingRow(title: "隐私", icon: "hand.raised.fill"),
-        SettingRow(title: "关于", icon: "info.circle.fill")
+        SettingRow(title: "通用", icon: "gearshape.fill", entry: "CommonSetting"),
+        SettingRow(title: "隐私", icon: "hand.raised.fill", entry: "PrivacySetting"),
+        SettingRow(title: "关于", icon: "info.circle.fill", entry: "AboutNative")
     ]
 
     var body: some View {
         ScrollView {
             MenkouGlassGroup(spacing: 16) {
                 VStack(spacing: 16) {
-                    profileCard
+                    Button {
+                        model.performOpenProfile()
+                    } label: {
+                        profileCard
+                    }
+                    .buttonStyle(.plain)
+
                     section(rows: accountRows)
                     section(rows: generalRows)
 
                     Button {
-                        // 接入现有退出登录流程
+                        showLogoutConfirm = true
                     } label: {
                         Text("退出登录")
                             .font(.system(size: 16, weight: .bold))
@@ -43,6 +52,14 @@ struct SettingsView: View {
         .background(Color.clear)
         .navigationTitle("设置")
         .navigationBarTitleDisplayMode(.large)
+        .alert("退出登录", isPresented: $showLogoutConfirm) {
+            Button("取消", role: .cancel) {}
+            Button("退出登录", role: .destructive) {
+                model.performLogout()
+            }
+        } message: {
+            Text("退出后需要重新登录萤石账号。")
+        }
     }
 
     private var profileCard: some View {
@@ -56,15 +73,28 @@ struct SettingsView: View {
                     )
                 )
                 .frame(width: 58, height: 58)
-                .overlay(Image(systemName: "person.fill").foregroundStyle(.white))
+                .overlay(
+                    Group {
+                        if model.accountInitial.isEmpty {
+                            Image(systemName: "person.fill")
+                                .foregroundStyle(.white)
+                        } else {
+                            Text(model.accountInitial)
+                                .font(.system(size: 23, weight: .bold))
+                                .foregroundStyle(.white)
+                        }
+                    }
+                )
 
             VStack(alignment: .leading, spacing: 4) {
-                Text("我的账号")
+                Text(model.accountName)
                     .font(.system(size: 18, weight: .bold))
                     .foregroundStyle(MenkouDesign.textPrimary)
-                Text("账号信息与安全设置")
+                    .lineLimit(1)
+                Text(model.accountSubtitle)
                     .font(.system(size: 13))
                     .foregroundStyle(MenkouDesign.textSecondary)
+                    .lineLimit(1)
             }
 
             Spacer()
@@ -74,13 +104,14 @@ struct SettingsView: View {
         .padding(16)
         .menkouSystemGlass(cornerRadius: 24)
         .padding(.horizontal, MenkouDesign.pageHorizontalPadding)
+        .contentShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
     }
 
     private func section(rows: [SettingRow]) -> some View {
         VStack(spacing: 0) {
             ForEach(rows) { row in
                 Button {
-                    // 接入现有 ModuleMySetting 路由
+                    model.performOpenSetting(row.entry)
                 } label: {
                     HStack(spacing: 14) {
                         Image(systemName: row.icon)

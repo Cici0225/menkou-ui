@@ -2,6 +2,8 @@ import SwiftUI
 
 struct DoorMonitorCard: View {
     let events: [DoorEvent]
+    let monitorTitle: String
+    let monitorImageURL: URL?
     var onLiveVideo: () -> Void
     var onGuestPassword: () -> Void
     var onOpenEvents: () -> Void
@@ -30,14 +32,22 @@ struct DoorMonitorCard: View {
 
             MenkouGlassGroup(spacing: 12) {
                 HStack(alignment: .center, spacing: 8) {
-                    ScrollView(.horizontal, showsIndicators: false) {
-                        HStack(spacing: 8) {
-                            ForEach(events) { event in
-                                EventThumbnail(event: event)
+                    if events.isEmpty {
+                        Text("暂无最近事件")
+                            .font(.system(size: 15, weight: .medium))
+                            .foregroundStyle(MenkouDesign.textSecondary)
+                            .frame(maxWidth: .infinity, minHeight: 70, alignment: .leading)
+                            .padding(.leading, 8)
+                    } else {
+                        ScrollView(.horizontal, showsIndicators: false) {
+                            HStack(spacing: 8) {
+                                ForEach(events) { event in
+                                    EventThumbnail(event: event)
+                                }
                             }
                         }
+                        .frame(maxWidth: .infinity)
                     }
-                    .frame(maxWidth: .infinity)
 
                     Button(action: onOpenEvents) {
                         Text("更多")
@@ -72,16 +82,31 @@ struct DoorMonitorCard: View {
                     )
                 )
 
-            Image(systemName: "photo")
-                .font(.system(size: 34, weight: .regular))
-                .foregroundStyle(Color.white.opacity(0.78))
+            if let url = monitorImageURL {
+                AsyncImage(url: url) { phase in
+                    switch phase {
+                    case .success(let image):
+                        image
+                            .resizable()
+                            .scaledToFill()
+                    default:
+                        Color.clear
+                    }
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+            } else {
+                Image(systemName: "photo")
+                    .font(.system(size: 34, weight: .regular))
+                    .foregroundStyle(Color.white.opacity(0.78))
+            }
 
             VStack {
                 HStack {
-                    Text("门")
+                    Text(monitorTitle)
                         .font(.system(size: 22, weight: .bold))
                         .foregroundStyle(.white)
                         .shadow(color: .black.opacity(0.22), radius: 8, x: 0, y: 2)
+                        .lineLimit(1)
 
                     Spacer()
 
@@ -106,6 +131,7 @@ struct DoorMonitorCard: View {
             }
         }
         .frame(height: 480)
+        .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
         .accessibilityLabel("门锁实时监控窗口")
     }
 
