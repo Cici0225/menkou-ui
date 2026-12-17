@@ -1,0 +1,291 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		35FC06CD2A0694E7D1E368D7 /* AppTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8F99B3F95E2699EB24AFB13 /* AppTab.swift */; };
+		008C5A6CB066433A670A62D5 /* DoorEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9735E7EF43A44D364F6F57B /* DoorEvent.swift */; };
+		6B3C209FE5DC50CF04B9F81E /* DoorMonitorCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6F48DC07281E50C6006A7FD /* DoorMonitorCard.swift */; };
+		C6E228618E80DB746B9C1FF7 /* EventThumbnail.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F59CF0B15B6DC9CB7CA66B4 /* EventThumbnail.swift */; };
+		622DF9B440ABA9239C3EE4FE /* FloatingTabBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 786F59BD00D7BD3F533F942E /* FloatingTabBar.swift */; };
+		B4563063E1BF85F2E2F1697D /* HomeScrollCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = E73DFFBBCA9191B4CD062E72 /* HomeScrollCoordinator.swift */; };
+		AF7D9B1205D0F1C33DDD6436 /* HomeSearchBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D5AFAE2EBFF22A652034035 /* HomeSearchBar.swift */; };
+		122D90E00347C2EA071C05E8 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98CB61EE078465F9984553A8 /* HomeView.swift */; };
+		D7BD9EEE224DE46D17DA901A /* MenkouDesignSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7526B08A4FFB1D1529E29902 /* MenkouDesignSystem.swift */; };
+		2526E90FADDB78EA572BF84B /* MenkouRootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63B4E07C1D87F284205F9484 /* MenkouRootView.swift */; };
+		09721DAFC4584BCFCDFA7E90 /* MenkouUIPrototypeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = D67569E24A356001F990C7C2 /* MenkouUIPrototypeApp.swift */; };
+		E4C03086EB9FD5095C9BD805 /* MessagesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19B2580B471566B011AFB5A0 /* MessagesView.swift */; };
+		42325EE59ED3B18B01227297 /* SettingRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1BE459BA291E8D1CB2D9AB0 /* SettingRow.swift */; };
+		EBC8EDA5CAFE41C0FE01F780 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8C75FBD471ED6D8D32DF3D9 /* SettingsView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		38A007151ABE87CC01A5B6E9 /* MenkouUIPrototype.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MenkouUIPrototype.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		EF61687EE07F521749F45DFA /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		E8F99B3F95E2699EB24AFB13 /* AppTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppTab.swift; sourceTree = "<group>"; };
+		D9735E7EF43A44D364F6F57B /* DoorEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DoorEvent.swift; sourceTree = "<group>"; };
+		F6F48DC07281E50C6006A7FD /* DoorMonitorCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DoorMonitorCard.swift; sourceTree = "<group>"; };
+		1F59CF0B15B6DC9CB7CA66B4 /* EventThumbnail.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventThumbnail.swift; sourceTree = "<group>"; };
+		786F59BD00D7BD3F533F942E /* FloatingTabBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FloatingTabBar.swift; sourceTree = "<group>"; };
+		E73DFFBBCA9191B4CD062E72 /* HomeScrollCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeScrollCoordinator.swift; sourceTree = "<group>"; };
+		8D5AFAE2EBFF22A652034035 /* HomeSearchBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeSearchBar.swift; sourceTree = "<group>"; };
+		98CB61EE078465F9984553A8 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		7526B08A4FFB1D1529E29902 /* MenkouDesignSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenkouDesignSystem.swift; sourceTree = "<group>"; };
+		63B4E07C1D87F284205F9484 /* MenkouRootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenkouRootView.swift; sourceTree = "<group>"; };
+		D67569E24A356001F990C7C2 /* MenkouUIPrototypeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenkouUIPrototypeApp.swift; sourceTree = "<group>"; };
+		19B2580B471566B011AFB5A0 /* MessagesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessagesView.swift; sourceTree = "<group>"; };
+		F1BE459BA291E8D1CB2D9AB0 /* SettingRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingRow.swift; sourceTree = "<group>"; };
+		E8C75FBD471ED6D8D32DF3D9 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		69680EDE0CF9B24DB8DBFE04 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		870B3294C0CBD48AF6BBCC1B = {
+			isa = PBXGroup;
+			children = (
+				8309DD304D804F9D7F6302F5 /* Sources */,
+				EF61687EE07F521749F45DFA /* Info.plist */,
+				615B463D1028E4E24B674CF7 /* Products */,
+			);
+			path = "";
+			sourceTree = "<group>";
+		};
+		8309DD304D804F9D7F6302F5 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				3F32E1B8471B890DCE4CA5CD /* MenkouUIPrototype */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		3F32E1B8471B890DCE4CA5CD /* MenkouUIPrototype */ = {
+			isa = PBXGroup;
+			children = (
+				E8F99B3F95E2699EB24AFB13 /* AppTab.swift */,
+				D9735E7EF43A44D364F6F57B /* DoorEvent.swift */,
+				F6F48DC07281E50C6006A7FD /* DoorMonitorCard.swift */,
+				1F59CF0B15B6DC9CB7CA66B4 /* EventThumbnail.swift */,
+				786F59BD00D7BD3F533F942E /* FloatingTabBar.swift */,
+				E73DFFBBCA9191B4CD062E72 /* HomeScrollCoordinator.swift */,
+				8D5AFAE2EBFF22A652034035 /* HomeSearchBar.swift */,
+				98CB61EE078465F9984553A8 /* HomeView.swift */,
+				7526B08A4FFB1D1529E29902 /* MenkouDesignSystem.swift */,
+				63B4E07C1D87F284205F9484 /* MenkouRootView.swift */,
+				D67569E24A356001F990C7C2 /* MenkouUIPrototypeApp.swift */,
+				19B2580B471566B011AFB5A0 /* MessagesView.swift */,
+				F1BE459BA291E8D1CB2D9AB0 /* SettingRow.swift */,
+				E8C75FBD471ED6D8D32DF3D9 /* SettingsView.swift */,
+			);
+			path = MenkouUIPrototype;
+			sourceTree = "<group>";
+		};
+		615B463D1028E4E24B674CF7 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				38A007151ABE87CC01A5B6E9 /* MenkouUIPrototype.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		0E8A3AD980EC179856012B7E /* MenkouUIPrototype */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4ED03EFF1F2579276CD0C207 /* Build configuration list for PBXNativeTarget "MenkouUIPrototype" */;
+			buildPhases = (
+				F612CD2E22E187AC48B5913C /* Sources */,
+				69680EDE0CF9B24DB8DBFE04 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MenkouUIPrototype;
+			productName = MenkouUIPrototype;
+			productReference = 38A007151ABE87CC01A5B6E9 /* MenkouUIPrototype.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		98F54143AB4E86B28C3AFEE0 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					0E8A3AD980EC179856012B7E = {
+						CreatedOnToolsVersion = 15.0;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = E90DD68852FEA11FC655BA47 /* Build configuration list for PBXProject "MenkouUIPrototype" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = zh_CN;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				zh_CN,
+				Base,
+			);
+			mainGroup = 870B3294C0CBD48AF6BBCC1B;
+			productRefGroup = 615B463D1028E4E24B674CF7 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				0E8A3AD980EC179856012B7E /* MenkouUIPrototype */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		F612CD2E22E187AC48B5913C = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				35FC06CD2A0694E7D1E368D7 /* AppTab.swift in Sources */,
+				008C5A6CB066433A670A62D5 /* DoorEvent.swift in Sources */,
+				6B3C209FE5DC50CF04B9F81E /* DoorMonitorCard.swift in Sources */,
+				C6E228618E80DB746B9C1FF7 /* EventThumbnail.swift in Sources */,
+				622DF9B440ABA9239C3EE4FE /* FloatingTabBar.swift in Sources */,
+				B4563063E1BF85F2E2F1697D /* HomeScrollCoordinator.swift in Sources */,
+				AF7D9B1205D0F1C33DDD6436 /* HomeSearchBar.swift in Sources */,
+				122D90E00347C2EA071C05E8 /* HomeView.swift in Sources */,
+				D7BD9EEE224DE46D17DA901A /* MenkouDesignSystem.swift in Sources */,
+				2526E90FADDB78EA572BF84B /* MenkouRootView.swift in Sources */,
+				09721DAFC4584BCFCDFA7E90 /* MenkouUIPrototypeApp.swift in Sources */,
+				E4C03086EB9FD5095C9BD805 /* MessagesView.swift in Sources */,
+				42325EE59ED3B18B01227297 /* SettingRow.swift in Sources */,
+				EBC8EDA5CAFE41C0FE01F780 /* SettingsView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		ABB980C1A972F5D344CC9875 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		13D515CA13E28B4F601344C5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		906912AFCB91D6AEA799ADA5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGNING_ALLOWED = NO;
+				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGN_IDENTITY = "";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.menkou.ui-prototype;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		AE82C569046512CA3B429D64 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGNING_ALLOWED = NO;
+				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGN_IDENTITY = "";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.menkou.ui-prototype;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		E90DD68852FEA11FC655BA47 /* Build configuration list for PBXProject "MenkouUIPrototype" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				ABB980C1A972F5D344CC9875 /* Debug */,
+				13D515CA13E28B4F601344C5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		4ED03EFF1F2579276CD0C207 /* Build configuration list for PBXNativeTarget "MenkouUIPrototype" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				906912AFCB91D6AEA799ADA5 /* Debug */,
+				AE82C569046512CA3B429D64 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 98F54143AB4E86B28C3AFEE0 /* Project object */;
+}
