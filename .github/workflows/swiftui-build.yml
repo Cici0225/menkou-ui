@@ -39,8 +39,16 @@ jobs:
           xcodebuild -version
           swift --version
 
+      - name: Restore white-background app icon
+        run: |
+          set -e
+          curl -fsSL -m 30 -o tools/app_icon_180.png "https://aka.doubaocdn.com/s/FVLsZBtUAv"
+          echo "ef4796dcc3f23890cdac85e78bdcaf1331d6f0c83cf60c05e4c748b8d89735dc  tools/app_icon_180.png" | shasum -a 256 -c -
+
       - name: Generate Xcode project
-        run: python3 tools/generate_xcode_project.py
+        run: |
+          python3 tools/generate_xcode_project.py
+          python3 tools/apply_branding.py
 
       - name: Build for iOS Simulator
         run: |
@@ -90,15 +98,17 @@ jobs:
           set -euo pipefail
           APP=build/Build/Products/Release-iphoneos/MenkouUIPrototype.app
           test -d "$APP"
+          IPA_NAME="萤石_7.99_unsigned.ipa"
           rm -rf Payload
           mkdir -p Payload
           cp -R "$APP" Payload/
-          zip -qry MenkouUIPrototype_unsigned.ipa Payload
-          shasum -a 256 MenkouUIPrototype_unsigned.ipa | tee sha256.txt
-          ls -lh MenkouUIPrototype_unsigned.ipa
+          zip -qry "$IPA_NAME" Payload
+          shasum -a 256 "$IPA_NAME" | tee sha256.txt
+          ls -lh "$IPA_NAME"
           /usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$APP/Info.plist" || true
           /usr/libexec/PlistBuddy -c "Print :CFBundleDisplayName" "$APP/Info.plist" || true
           lipo -info "$APP/MenkouUIPrototype" || true
+          test -f "$APP/Assets.car" && echo "Assets.car present" || echo "::warning::Assets.car missing"
 
       - name: Publish IPA to release
         if: github.event_name != 'pull_request'
@@ -106,5 +116,6 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          gh release view ui-prototype-latest >/dev/null 2>&1 || gh release create ui-prototype-latest --title "门口 UI 原型 App IPA" --notes "Automated build of the unsigned SwiftUI prototype IPA"
-          gh release upload ui-prototype-latest MenkouUIPrototype_unsigned.ipa sha256.txt --clobber
+          gh release delete ui-prototype-latest --yes --cleanup-tag 2>/dev/null || true
+          gh release create ui-prototype-latest --title "萤石 7.99 UI 原型 App IPA" --notes "Automated build of the unsigned SwiftUI prototype IPA (萤石 7.99, display name 萤石, white-background app icon)"
+          gh release upload ui-prototype-latest "萤石_7.99_unsigned.ipa" sha256.txt --clobber
