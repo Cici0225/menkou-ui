@@ -25,7 +25,6 @@ struct DoorMonitorCard: View {
                     identifier: "home.guestPassword"
                 )
             }
-            .padding(.horizontal, 14)
 
             HStack(alignment: .bottom, spacing: 8) {
                 ScrollView(.horizontal, showsIndicators: false) {
@@ -48,10 +47,8 @@ struct DoorMonitorCard: View {
                 .accessibilityLabel("查看当前门锁的全部事件和录像")
                 .accessibilityIdentifier("home.eventsMore")
             }
-            .padding(.horizontal, 14)
-            .padding(.bottom, 16)
+            .padding(.bottom, 4)
         }
-        .menkouGlass(cornerRadius: MenkouDesign.cardRadius)
     }
 
     private var monitor: some View {
@@ -101,8 +98,7 @@ struct DoorMonitorCard: View {
                 Spacer()
             }
         }
-        .frame(height: 320)
-        .padding(10)
+        .frame(height: 480)
         .accessibilityLabel("门锁实时监控窗口")
     }
 

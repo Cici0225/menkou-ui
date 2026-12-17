@@ -36,33 +36,7 @@ struct MenkouRootView: View {
 
 private struct MenkouAmbientBackground: View {
     var body: some View {
-        ZStack {
-            MenkouDesign.background
-
-            Circle()
-                .fill(Color(hex: 0x3B82F6).opacity(0.30))
-                .frame(width: 380, height: 380)
-                .blur(radius: 72)
-                .offset(x: -130, y: -110)
-
-            Circle()
-                .fill(Color(hex: 0x8B5CF6).opacity(0.24))
-                .frame(width: 330, height: 330)
-                .blur(radius: 76)
-                .offset(x: 160, y: 140)
-
-            Circle()
-                .fill(Color(hex: 0x22D3EE).opacity(0.26))
-                .frame(width: 360, height: 360)
-                .blur(radius: 80)
-                .offset(x: -90, y: 430)
-
-            Circle()
-                .fill(Color(hex: 0xF472B6).opacity(0.18))
-                .frame(width: 320, height: 320)
-                .blur(radius: 82)
-                .offset(x: 170, y: 560)
-        }
-        .ignoresSafeArea()
+        Color(hex: 0xF2F2F7)
+            .ignoresSafeArea()
     }
 }
